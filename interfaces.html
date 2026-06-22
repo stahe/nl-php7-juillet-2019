@@ -1,0 +1,1379 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Inleiding tot PHP7 aan de hand van voorbeelden">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/nl-php7-juillet-2019/interfaces.html">
+      
+      
+        <link rel="prev" href="de-klassen.html">
+      
+      
+        <link rel="next" href="uitzonderingen-en-fouten.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>6. Interfaces - Inleiding tot PHP7 aan de hand van voorbeelden</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Inleiding tot PHP7 aan de hand van voorbeelden";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#6-interfaces" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Inleiding tot PHP7 aan de hand van voorbeelden" class="md-header__button md-logo" aria-label="Inleiding tot PHP7 aan de hand van voorbeelden" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Inleiding tot PHP7 aan de hand van voorbeelden
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              6. Interfaces
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar donkere modus"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar donkere modus" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar lichte modus"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar lichte modus" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/nl-php7-juillet-2019" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Inleiding tot PHP7 aan de hand van voorbeelden" class="md-nav__button md-logo" aria-label="Inleiding tot PHP7 aan de hand van voorbeelden" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Inleiding tot PHP7 aan de hand van voorbeelden
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/nl-php7-juillet-2019" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welkom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="inleiding-tot-de-taal-php-7.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inleiding tot de taal PHP 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="een-werkomgeving-installeren.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Een werkomgeving installeren
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="de-basisprincipes-van-php.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. De basisprincipes van PHP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="toepassingsopgave---versies-1-en-2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Toepassingsopgave – versies 1 en 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="de-klassen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. De klassen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Interfaces
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="interfaces.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#61-de-scriptboomstructuur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. De scriptboomstructuur
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#62-een-eerste-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. Een eerste interface
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#63-afleiding-van-een-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3. Afleiding van een interface
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#64-een-interface-als-parameter-van-een-functie-doorgeven" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4. Een interface als parameter van een functie doorgeven
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="uitzonderingen-en-fouten.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Uitzonderingen en fouten
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="toepassingsopdracht---versie-3.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Toepassingsopdracht – versie 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="traits.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Traits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="gelaagde-toepassingen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Gelaagde toepassingen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="toepassingsopdracht---versie-4.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Toepassingsopdracht – versie 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="gebruik-van-sgbd-mysql.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Gebruik van SGBD MySQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="toepassingsopdracht---versie-5.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Toepassingsopdracht – versie 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="toepassingsopdracht---versie-6.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Toepassingsopdracht – versie 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="toepassingsopdracht---versie-7.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Toepassingsopdracht – versie 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="netwerkfuncties.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Netwerkfuncties
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="webservices.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Webservices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="toepassingsopdracht---versie-8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Toepassingsopdracht – versie 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="toepassingsopdracht---versie-9.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Toepassingsopdracht – versie 9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="toepassingsopdracht---versie-10.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Toepassingsopdracht – versie 10
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="verwerking-van-documenten-xml.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. Verwerking van documenten XML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="toepassingsopgave---versie-11.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Toepassingsopgave – versie 11
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="toepassingsopdracht---versie-12.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. Toepassingsopdracht – versie 12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="toepassingsopdracht---versie-13.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. Toepassingsopdracht – versie 13
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><span id="toc42690259" name="toc42690259" class="odt-bookmark-anchor"></span>
+<span id="toc42690645" name="toc42690645" class="odt-bookmark-anchor"></span>
+<span id="refheading49023760291743" name="refheading49023760291743" class="odt-bookmark-anchor"></span>
+<span id="toc42689873" name="toc42689873" class="odt-bookmark-anchor"></span></p>
+<h1 id="6-interfaces">6. <span style="color: #365f91">Interfaces</span></h1>
+<p>Een interface is een structuur die prototypes van methoden definieert. Een klasse die een interface implementeert, moet de code van alle methoden van de interface definiëren.</p>
+<p><span id="toc42690260" name="toc42690260" class="odt-bookmark-anchor"></span>
+<span id="toc42690646" name="toc42690646" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc787952244347140" name="refheadingtoc787952244347140" class="odt-bookmark-anchor"></span>
+<span id="toc42689874" name="toc42689874" class="odt-bookmark-anchor"></span></p>
+<h2 id="61-de-scriptboomstructuur">6.1. <span style="color: #4f81bd">De scriptboomstructuur</span></h2>
+<p><img src="images/100000000000019C000001E2B4512BE4.png" width="144" height="169" style="width:3.821cm;height:4.463cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000019C000001E2B4512BE4.png" /></p>
+<p><span id="toc42690261" name="toc42690261" class="odt-bookmark-anchor"></span>
+<span id="toc42690647" name="toc42690647" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc55573710956990" name="refheadingtoc55573710956990" class="odt-bookmark-anchor"></span>
+<span id="toc42689875" name="toc42689875" class="odt-bookmark-anchor"></span></p>
+<h2 id="62-een-eerste-interface">6.2. <span style="color: #4f81bd">Een eerste interface</span></h2>
+<p>We definiëren een interface <strong>[IExemple]</strong> in een script <strong>[IExemple.php]</strong>. In datzelfde script definiëren we twee klassen die de interface <strong>[IExemple]</strong> implementeren:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?php</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// strikte naleving van de typen van de functieparameters</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">declare</span>(strict_types=<span style="color:#000080">1</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// naamruimte</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">namespace</span><span style="color:#008080"> </span>Exemples;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// een interface</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">interface</span><span style="color:#008080"> </span>IExemple<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// de methoden van de interface</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>ajouter(<span style="font-weight:bold">int</span><span style="color:#008080"> </span><span style="color:#0000ff">$i</span>,<span style="color:#008080"> </span><span style="font-weight:bold">int</span><span style="color:#008080"> </span><span style="color:#0000ff">$j</span>):<span style="color:#008080"> </span><span style="font-weight:bold">int</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>soustraire(<span style="font-weight:bold">int</span><span style="color:#008080"> </span><span style="color:#0000ff">$i</span>,<span style="color:#008080"> </span><span style="font-weight:bold">int</span><span style="color:#008080"> </span><span style="color:#0000ff">$j</span>):<span style="color:#008080"> </span><span style="font-weight:bold">int</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// implementatie 1 van de interface IExemple</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">class</span><span style="color:#008080"> </span>Classe1<span style="color:#008080"> </span><span style="font-weight:bold">implements</span><span style="color:#008080"> </span>IExemple<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>ajouter(<span style="font-weight:bold">int</span><span style="color:#008080"> </span><span style="color:#0000ff">$a</span>,<span style="color:#008080"> </span><span style="font-weight:bold">int</span><span style="color:#008080"> </span><span style="color:#0000ff">$b</span>):<span style="color:#008080"> </span><span style="font-weight:bold">int</span><span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="font-weight:bold;color:#000000">return</span> <span style="color:#0000ff">$a</span> <span style="color:#000000">+</span> <span style="color:#0000ff">$b</span> <span style="color:#000000">+</span> <span style="color:#000080">10</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>soustraire(<span style="font-weight:bold">int</span><span style="color:#008080"> </span><span style="color:#0000ff">$a</span>,<span style="color:#008080"> </span><span style="font-weight:bold">int</span><span style="color:#008080"> </span><span style="color:#0000ff">$b</span>):<span style="color:#008080"> </span><span style="font-weight:bold">int</span><span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="font-weight:bold;color:#000000">return</span> <span style="color:#0000ff">$a</span> <span style="color:#000000">-</span> <span style="color:#0000ff">$b</span> <span style="color:#000000">+</span> <span style="color:#000080">20</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// implementatie 2 van de interface IExemple</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">class</span><span style="color:#008080"> </span>Classe2<span style="color:#008080"> </span><span style="font-weight:bold">implements</span><span style="color:#008080"> </span>IExemple<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>ajouter(<span style="font-weight:bold">int</span><span style="color:#008080"> </span><span style="color:#0000ff">$a</span>,<span style="color:#008080"> </span><span style="font-weight:bold">int</span><span style="color:#008080"> </span><span style="color:#0000ff">$b</span>)<span style="color:#008080"> : </span><span style="font-weight:bold">int</span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="font-weight:bold;color:#000000">return</span> <span style="color:#0000ff">$a</span> <span style="color:#000000">+</span> <span style="color:#0000ff">$b</span> <span style="color:#000000">+</span> <span style="color:#000080">100</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>soustraire(<span style="font-weight:bold">int</span><span style="color:#008080"> </span><span style="color:#0000ff">$a</span>,<span style="color:#008080"> </span><span style="font-weight:bold">int</span><span style="color:#008080"> </span><span style="color:#0000ff">$b</span>)<span style="color:#008080"> : </span><span style="font-weight:bold">int</span><span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="font-weight:bold;color:#000000">return</span> <span style="color:#0000ff">$a</span> <span style="color:#000000">-</span> <span style="color:#0000ff">$b</span> <span style="color:#000000">+</span> <span style="color:#000080">200</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p><strong>Opmerkingen</strong></p>
+<ul>
+  <li>regels 10-14: de interface <i>IExemple </i>definieert twee methoden: de functie <i>ajouter </i>(regel 12) en de functie <i>soustraire </i>(regel 13). De interface definieert de code van deze methoden niet. Dit wordt gedaan door de klassen die de interface implementeren;
+  </li>
+  <li>regel 17: de klasse <i>Classe1 </i>implemente<b>ert </b>de interface <i>IExemple</i>. Zij definieert dus een code voor de methoden <i>ajouter </i>(regel 18) en <i>soustraire </i>(regel 22);
+  </li>
+  <li>regels 29-38: hetzelfde geldt voor de klasse <i>Classe2;</i>
+  </li>
+</ul>
+
+<p>We gebruiken de interface <strong>[IExemple]</strong> in het volgende script <strong>[interfaces-01.php]</strong>:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?php</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#000000">require_once</span><span style="color:#008080"> </span>&quot;IExemple.php&quot;<span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">use</span><span style="color:#008080"> </span>\Exemples\Classe1;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">use</span><span style="color:#008080"> </span>\Exemples\Classe2;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">use</span><span style="color:#008080"> </span>\Exemples\IExemple;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// functie</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">function</span><span style="color:#008080"> </span>calculer(<span style="font-weight:bold">int</span><span style="color:#008080"> </span><span style="color:#0000ff">$a</span>,<span style="color:#008080"> </span><span style="font-weight:bold">int</span><span style="color:#008080"> </span><span style="color:#0000ff">$b</span>,<span style="color:#008080"> </span>IExemple<span style="color:#008080"> </span><span style="color:#0000ff">$interface</span>) : void<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">print</span><span style="color:#008080"> </span><span style="color:#0000ff">$interface</span>-&gt;ajouter(<span style="color:#0000ff">$a</span>,<span style="color:#008080"> </span><span style="color:#0000ff">$b</span>).<span style="color:#008000">&quot;\n&quot;</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">print</span><span style="color:#008080"> </span><span style="color:#0000ff">$interface</span>-&gt;soustraire(<span style="color:#0000ff">$a</span>,<span style="color:#008080"> </span><span style="color:#0000ff">$b</span>).<span style="color:#008000">&quot;\n&quot;</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// ------------------- main</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// aanmaken van 2 objecten van het type Klasse1 en Klasse2</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">$c1</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="font-weight:bold">new</span><span style="color:#008080"> </span>Classe1();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">$c2</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="font-weight:bold">new</span><span style="color:#008080"> </span>Classe2();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// de functie berekenen aanroepen</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">calculer(<span style="color:#000080">4</span>,<span style="color:#008080"> </span><span style="color:#000080">3</span>,<span style="color:#008080"> </span><span style="color:#0000ff">$c1</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">calculer(<span style="color:#000080">14</span>,<span style="color:#008080"> </span><span style="color:#000080">13</span>,<span style="color:#008080"> </span><span style="color:#0000ff">$c2</span>);</span></span>
+</code></pre></div>
+
+<p><strong>Opmerkingen</strong></p>
+<ul>
+  <li>regels 3-6: opname en definitie van de klassen en interfaces die door het script worden gebruikt;
+  </li>
+  <li>regel 3: in plaats van de instructie <b>include </b>hebben we hier de instructie <b>require_once</b> gebruikt. De <b>`include`</b>-instructie voegt een bestand toe aan het huidige script, zelfs als dit al is opgenomen, terwijl de instructie `<b>require_once` </b>het slechts één keer opneemt. Wat het opnemen van code betreft, geven we dus de voorkeur aan de instructie `<b>require_once`</b>;
+  </li>
+  <li>regels 9-12: we definiëren een functie;
+  </li>
+  <li>regel 9: hier hebben we het type van de drie parameters gedeclareerd. Als de daadwerkelijke parameter tijdens de uitvoering niet van het verwachte type is, wordt er een fout gegenereerd. De derde parameter is van het type <b>[IExemple]</b>. Dit betekent dat de daadwerkelijke parameter een instantie moet zijn van een klasse die de interface <b>[IExemple]</b> implementeert, dus in ons voorbeeld een instantie van de klassen <b>[Classe1] </b>of <b>[Classe2]</b>;
+  </li>
+  <li>regels 10-11: we gebruiken de methoden <b>[ajouter, soustraire] </b>van de interface <b>[IExemple]</b>;
+  </li>
+  <li>regel 19: de derde effectieve parameter is van het type <b>[Classe1], </b>compatibel met het type <b>[IExemple] </b>van de derde formele parameter van de functie;
+  </li>
+  <li>regel 20: idem voor de klasse <b>[Classe2]</b>;
+  </li>
+</ul>
+
+<p><strong>Resultaten</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span>
+<span class="normal"><a href="#__codelineno-0-2">2</a></span>
+<span class="normal"><a href="#__codelineno-0-3">3</a></span>
+<span class="normal"><a href="#__codelineno-0-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a>17
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a>21
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a>127
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a>201
+</code></pre></div></td></tr></table></div>
+<p><span id="toc42690262" name="toc42690262" class="odt-bookmark-anchor"></span>
+<span id="toc42690648" name="toc42690648" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc55575710956990" name="refheadingtoc55575710956990" class="odt-bookmark-anchor"></span>
+<span id="toc42689876" name="toc42689876" class="odt-bookmark-anchor"></span></p>
+<h2 id="63-afleiding-van-een-interface">6.3. <span style="color: #4f81bd">Afleiding van een interface</span></h2>
+<p>Net zoals een dochterklasse een bovenliggende klasse kan uitbreiden, kan een dochterinterface een bovenliggende interface uitbreiden.</p>
+<p>Laten we eens kijken naar de interface <strong>[IExemple2]</strong> die is gedefinieerd in het bestand <strong>[IExemple2.php]</strong>:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?php</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// strikte naleving van de typen van de functieparameters</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">declare</span>(strict_types=<span style="color:#000080">1</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// naamruimte</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">namespace</span><span style="color:#008080"> </span>Exemples;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// opname van de definitie van de interface IExemple</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">require_once<span style="color:#008080"> </span>__DIR__.<span style="color:#008000">&quot;/IExemple.php&quot;</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// een interface die is afgeleid van IExemple</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">interface</span><span style="color:#008080"> </span>IExemple2<span style="color:#008080"> </span><span style="font-weight:bold">extends</span><span style="color:#008080"> </span>IExemple<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008080">// de methode van de interface</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>multiplier(<span style="font-weight:bold">int</span><span style="color:#008080"> </span><span style="color:#0000ff">$i</span>,<span style="color:#008080"> </span><span style="font-weight:bold">int</span><span style="color:#008080"> </span><span style="color:#0000ff">$j</span>):<span style="color:#008080"> </span><span style="font-weight:bold">int</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// implementatie van de interface IExemple2</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">class</span><span style="color:#008080"> </span>Classe3<span style="color:#008080"> </span><span style="font-weight:bold">extends</span><span style="color:#008080"> </span>Classe2<span style="color:#008080"> </span><span style="font-weight:bold">implements</span><span style="color:#008080"> </span>IExemple2<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold">public</span><span style="color:#008080"> </span><span style="font-weight:bold">function</span><span style="color:#008080"> </span>multiplier(<span style="font-weight:bold">int</span><span style="color:#008080"> </span><span style="color:#0000ff">$a</span>,<span style="color:#008080"> </span><span style="font-weight:bold">int</span><span style="color:#008080"> </span><span style="color:#0000ff">$b</span>):<span style="color:#008080"> </span><span style="font-weight:bold">int</span><span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="font-weight:bold;color:#000000">return</span> <span style="color:#0000ff">$a</span> <span style="color:#000000">*</span> <span style="color:#0000ff">$b</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">}</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p><strong><span style="color: #000000">Opmerkingen</span></strong></p>
+<ul>
+  <li><span style="color: #000000">regel 6: de interface </span><b><span style="color: #000000">[IExemple2] </span></b><span style="color: #000000">bevindt zich in dezelfde naamruimte als de interface </span><b><span style="color: #000000">[Iexemple]</span></b><span style="color: #000000">;</span>
+  </li>
+  <li><span style="color: #000000">regel 9: het definitiebestand van de interface </span><b><span style="color: #000000">[Iexemple]</span></b><span style="color: #000000"> wordt opgenomen;</span>
+  </li>
+  <li><span style="color: #000000">regels 12-15: definiëren de interface </span><b><span style="color: #000000">[IExemple2], </span></b><span style="color: #000000">die de interface </span><b><span style="color: #000000">[Iexemple]</span></b><span style="color: #000000"> uitbreidt (erft) en er een nieuwe methode aan toevoegt (regel 14);</span>
+  </li>
+  <li><span style="color: #000000">regels 18-24: de klasse </span><b><span style="color: #000000">[Classe3] </span></b><span style="color: #000000">is een uitbreiding van de klasse </span><b><span style="color: #000000">[Classe2]</span></b><span style="color: #000000">. Aangezien deze de interface </span><b><span style="color: #000000">[IExemple]</span></b><span style="color: #000000"> implementeert, geldt dit ook voor de klasse </span><b><span style="color: #000000">[Classe3]</span></b><span style="color: #000000">. </span><b><span style="color: #000000">[Classe3] </span></b><span style="color: #000000">erft namelijk alle openbare en beschermde methoden van de klasse </span><b><span style="color: #000000">[Classe2]</span></b><span style="color: #000000">, dus ook de methoden </span><b><span style="color: #000000">‘toevoegen’ </span></b><span style="color: #000000">en </span><b><span style="color: #000000">‘aftrekken</span></b><span style="color: #000000">’. Bovendien wordt aangegeven dat </span><b><span style="color: #000000">[Classe3] </span></b><span style="color: #000000">de interface </span><b><span style="color: #000000">[IExemple2]</span></b><span style="color: #000000"> implementeert. Als zodanig moet deze ook de methode </span><b><span style="color: #000000">‘vermenigvuldigen’</span></b><span style="color: #000000"> implementeren, wat </span><b><span style="color: #000000">[Classe2]</span></b><span style="color: #000000"> niet doet. Dit gebeurt in de regels 20-22;</span>
+  </li>
+</ul>
+
+<p><span style="color: #000000">De interface </span><strong><span style="color: #000000">[IExemple2] </span></strong><span style="color: #000000">wordt gebruikt door het volgende script </span><strong><span style="color: #000000">[interfaces-02]</span></strong><span style="color: #000000">:</span></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?php</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// strikte naleving van de typen van de functieparameters</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">declare</span>(strict_types=<span style="color:#000080">1</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// opname en kwalificaties van de klassen en interfaces die nodig zijn voor het script</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">require_once</span><span style="color:#008080"> </span><span style="font-weight:bold">__DIR__</span>.<span style="color:#008000">&quot;/Iexemple2.php&quot;</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">use</span><span style="color:#008080"> </span>\Exemples\IExemple2;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">use</span><span style="color:#008080"> </span>\Exemples\Classe3;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// functie</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">function</span><span style="color:#008080"> </span>calculer(<span style="font-weight:bold">int</span><span style="color:#008080"> </span><span style="color:#0000ff">$a</span>,<span style="color:#008080"> </span><span style="font-weight:bold">int</span><span style="color:#008080"> </span><span style="color:#0000ff">$b</span>,<span style="color:#008080"> </span>IExemple2<span style="color:#008080"> </span><span style="color:#0000ff">$interface</span>)<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold">print</span><span style="color:#008080"> </span><span style="color:#0000ff">$interface</span>-&gt;ajouter(<span style="color:#0000ff">$a</span>,<span style="color:#008080"> </span><span style="color:#0000ff">$b</span>)<span style="color:#008080"> </span>.<span style="color:#008080"> </span><span style="color:#008000">&quot;\n&quot;</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold">print</span><span style="color:#008080"> </span><span style="color:#0000ff">$interface</span>-&gt;soustraire(<span style="color:#0000ff">$a</span>,<span style="color:#008080"> </span><span style="color:#0000ff">$b</span>)<span style="color:#008080"> </span>.<span style="color:#008080"> </span><span style="color:#008000">&quot;\n&quot;</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">    </span><span style="font-weight:bold">print</span><span style="color:#008080"> </span><span style="color:#0000ff">$interface</span>-&gt;multiplier(<span style="color:#0000ff">$a</span>,<span style="color:#008080"> </span><span style="color:#0000ff">$b</span>)<span style="color:#008080"> </span>.<span style="color:#008080"> </span><span style="color:#008000">&quot;\n&quot;</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// ------------------- main</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// aanmaken van 1 object van het type Klasse3 dat IExemple2 implementeert</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">$c3</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="font-weight:bold">new</span><span style="color:#008080"> </span>Classe3();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// de functie ‘berekenen’ aanroepen</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">calculer(<span style="color:#000080">4</span>,<span style="color:#008080"> </span><span style="color:#000080">3</span>,<span style="color:#008080"> </span><span style="color:#0000ff">$c3</span>);</span></span>
+</code></pre></div>
+
+<p><strong><span style="color: #000000">Opmerkingen</span></strong></p>
+<ul>
+  <li><span style="color: #000000">regel 12: de derde parameter van de functie </span><b><span style="color: #000000">[calculer] </span></b><span style="color: #000000">is van het type </span><b><span style="color: #000000">[IExemple2]</span></b><span style="color: #000000">;</span>
+  </li>
+  <li><span style="color: #000000">regels 13-15: we gebruiken de drie methoden van de interface </span><b><span style="color: #000000">[IExemple2]</span></b><span style="color: #000000">;</span>
+  </li>
+  <li><span style="color: #000000">regel 22: de functie </span><b><span style="color: #000000">[calculer]</span></b><span style="color: #000000"> wordt aangeroepen met als derde parameter een object van het type </span><b><span style="color: #000000">[IExemple2] </span></b><span style="color: #000000">(regel 20);</span>
+  </li>
+</ul>
+
+<p><strong><span style="color: #000000">Resultaten</span></strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span>
+<span class="normal"><a href="#__codelineno-1-2">2</a></span>
+<span class="normal"><a href="#__codelineno-1-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a>107
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a>201
+<a id="__codelineno-1-3" name="__codelineno-1-3"></a>12
+</code></pre></div></td></tr></table></div>
+<p><span id="toc42690263" name="toc42690263" class="odt-bookmark-anchor"></span>
+<span id="toc42690649" name="toc42690649" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc55577710956990" name="refheadingtoc55577710956990" class="odt-bookmark-anchor"></span>
+<span id="toc42689877" name="toc42689877" class="odt-bookmark-anchor"></span></p>
+<h2 id="64-een-interface-als-parameter-van-een-functie-doorgeven">6.4. <span style="color: #4f81bd">Een interface als parameter van een functie doorgeven</span></h2>
+<p>In <a href="de-klassen.html#passagedunobjet"><u><span style="color: #0563c1">de vorige paragraaf</span></u></a> hebben we gezien dat wanneer het verwachte type voor een functieparameter een klasse is, de daadwerkelijke parameter een object van het verwachte type <strong>of een afgeleid type</strong> kan zijn. Hetzelfde geldt voor interfaces, zoals blijkt uit het volgende script <strong>[interfaces-03.php]</strong>:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-php">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?php</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// strikte naleving van de typen van de functieparameters</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">declare</span>(strict_types=<span style="color:#000080">1</span>);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// opname en kwalificaties van de klassen en interfaces die nodig zijn voor het script</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">require_once<span style="color:#008080"> </span>__DIR__.<span style="color:#008000">&quot;/IExemple.php&quot;</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">use</span><span style="color:#008080"> </span>\Exemples\IExemple;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">require_once</span><span style="color:#008080"> </span><span style="font-weight:bold">__DIR__</span>.<span style="color:#008000">&quot;/IExemple2.php&quot;</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">use</span><span style="color:#008080"> </span>\Exemples\Classe3;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// functie</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">function</span><span style="color:#008080"> </span>calculer(<span style="font-weight:bold">int</span><span style="color:#008080"> </span><span style="color:#0000ff">$a</span>,<span style="color:#008080"> </span><span style="font-weight:bold">int</span><span style="color:#008080"> </span><span style="color:#0000ff">$b</span>,<span style="color:#008080"> </span>IExemple<span style="color:#008080"> </span><span style="color:#0000ff">$interface</span>)<span style="color:#008080"> </span>{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">print</span><span style="color:#008080"> </span><span style="color:#0000ff">$interface</span>-&gt;ajouter(<span style="color:#0000ff">$a</span>,<span style="color:#008080"> </span><span style="color:#0000ff">$b</span>)<span style="color:#008080"> </span>.<span style="color:#008080"> </span><span style="color:#008000">&quot;\n&quot;</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">  </span><span style="font-weight:bold">print</span><span style="color:#008080"> </span><span style="color:#0000ff">$interface</span>-&gt;soustraire(<span style="color:#0000ff">$a</span>,<span style="color:#008080"> </span><span style="color:#0000ff">$b</span>)<span style="color:#008080"> </span>.<span style="color:#008080"> </span><span style="color:#008000">&quot;\n&quot;</span>;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// ------------------- main</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// aanmaken van 1 object van het type Klasse3 dat IExemple2 implementeert en dus ook IExemple</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">$c3</span><span style="color:#008080"> </span>=<span style="color:#008080"> </span><span style="font-weight:bold">new</span><span style="color:#008080"> </span>Classe3();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">// de functie ‘berekenen’ aanroepen</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">calculer(<span style="color:#000080">4</span>,<span style="color:#008080"> </span><span style="color:#000080">3</span>,<span style="color:#008080"> </span><span style="color:#0000ff">$c3</span>);</span></span>
+</code></pre></div>
+
+<p><strong>Opmerkingen</strong></p>
+<ul>
+  <li>regel 13: de functie <b>[calculer] </b>verwacht als derde parameter een type <b>[IExemple]</b>. Dit betekent dat het type van de daadwerkelijke parameter van het type <b>[IExemple] of een afgeleid type </b>kan zijn;
+  </li>
+  <li>regel 20: er wordt een object $c3 geïnstantieerd van het type <b>[Classe3]</b>, een klasse die de interface <b>[IExemple2]</b> implementeert, die op haar beurt de interface <b>[IExemple]</b> uitbreidt. Dus uiteindelijk implementeert $c3 de interface <b>[IExemple]</b>;
+  </li>
+  <li>regel 22: de functie <b>[calculer]</b> wordt aangeroepen met als derde parameter een object $c3 van het type <b>[Classe3]</b>. Door het spel van klasse-overerving en implementaties hebben we gezien dat het object $c3 het type <b>[IExemple]</b> implementeert. We kunnen het dus als derde parameter gebruiken;
+  </li>
+</ul>
+
+<p><strong>Resultaten</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span>
+<span class="normal"><a href="#__codelineno-2-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a>107
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a>201
+</code></pre></div></td></tr></table></div>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Deze cursus-tutorial, geschreven door <strong>Serge Tahé</strong>, wordt aan het publiek ter beschikking gesteld volgens de voorwaarden van de
+        <em>Creative Commons Naamsvermelding – Geen commercieel gebruik –
+        Delen onder dezelfde voorwaarden 3.0 ongewijzigd</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
